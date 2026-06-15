@@ -1,0 +1,19 @@
+[package]
+name = "rust_metrics_STD"
+version = "0.1.0"
+edition = "2024"
+description = "IoT Metrics Collector — version Linux std (x86_64 / ARM)"
+ 
+[[bin]]
+name = "metrics_linux"
+path = "src/main.rs"
+ 
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
+ 
+[dependencies]
+# Collecte des métriques système Linux (/proc/stat, /proc/meminfo, etc.)
+# sysinfo est la seule dépendance externe — stable, légère, sans unsafe.
+sysinfo = "0.32"
